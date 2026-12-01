@@ -6,10 +6,6 @@ Officebook is a Facebook-style social network themed around the characters of *T
 
 Click **Demo User** on the login page. That signs in as `demo@demo.com` (password `password`), the account created in `db/seeds.rb`. The Render service is on the free plan, so the first request after the app has been idle can take about a minute.
 
-![Officebook login page, with the Demo User button](docs/splash.jpg)
-
-![Home feed after signing in with Demo User](docs/feed.jpg)
-
 ## Stack
 
 - Ruby 3.1.7 and Rails 7.0 (`Gemfile`, `.ruby-version`)
@@ -23,8 +19,53 @@ API JSON is rendered with Jbuilder views in `app/views/api`.
 
 ## Features
 
-- Sign up, log in, log out, and the Demo User button. Signup rejects birthdays that make the account younger than 13 (`User#verify_age`).
-- Posts with text and an optional photo. The author can edit a post. The author, or the owner of the profile the post is on, can delete it.
+### Authentication
+
+Sign up, log in, log out, and the Demo User button. Signup rejects birthdays that make the account younger than 13 (`User#verify_age`).
+
+![User authentication](storage/chrome_vb94ZF6CvS.gif)
+
+```ruby
+def generate_unique_session_token
+  loop do
+    session_token = SecureRandom.urlsafe_base64
+    return session_token unless User.exists?(session_token: session_token)
+  end
+end
+```
+
+### Posts
+
+Posts have text and an optional photo. The author can edit a post. The author, or the owner of the profile the post is on, can delete it.
+
+![Creating a post](storage/chrome_Mkpye07gLa.gif)
+
+```jsx
+<div className="create-profile-post">
+  <Link to={`/users/${sessionUser?.id}`}>
+    <img id="userIcon" alt="userLogo" src={sessionUser?.avatarUrl}></img>
+  </Link>
+
+  <button
+    onClick={() => {
+      setShowCreateModal(true);
+    }}
+  >
+    {user && sessionUser && user.id === sessionUser.id
+      ? "What's on your mind?"
+      : `Write something to ${user.firstName}...`}
+  </button>
+
+  {showCreateModal && (
+    <Modal onClose={() => setShowCreateModal(false)}>
+      <PostForm onClose={() => setShowCreateModal(false)} user={user} />
+    </Modal>
+  )}
+</div>
+```
+
+### Also in the app
+
 - Comments on posts (create, edit, delete) and likes on posts and comments.
 - Friend requests: send, accept, and remove. Accepted friends appear on the home feed and on a profile's friends tab.
 - Profiles with an avatar, a cover photo, an intro (bio, workplace, school, current city, hometown, name pronunciation), and a photos tab of images attached to posts.
