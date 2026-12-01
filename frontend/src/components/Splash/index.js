@@ -35,7 +35,7 @@ function Splash() {
       <footer>
         <a href="https://mudassar-memon.vercel.app/" target="_blank" rel="noopener noreferrer">Mudassar Memon</a>
         <a
-          href="https://www.linkedin.com/in/mudassar-memon-0a48b1125/"
+          href="https://www.linkedin.com/in/mudassarmemon/"
           target="_blank"
           rel="noopener noreferrer"
         >
