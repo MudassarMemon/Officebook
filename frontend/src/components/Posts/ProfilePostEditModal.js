@@ -4,7 +4,6 @@ import { deletePost } from "../../store/posts";
 import { Modal } from "../../context/Modal";
 import { useState } from "react";
 import { useDispatch } from "react-redux";
-import { useParams } from "react-router-dom";
 
 function PostEditModal({
   post,
@@ -15,16 +14,9 @@ function PostEditModal({
 }) {
   const [editPostAuthorId, setEditPostAuthorId] = useState("");
   const [modalY, setmodalY] = useState(0);
+  const [modalX, setmodalX] = useState(0);
   const [showPostSettingsModal, setShowPostSettingsModal] = useState(false);
   const dispatch = useDispatch();
-  const { id } = useParams();
-  let modalX;
-
-  if (id) {
-    modalX = "20.5%";
-  } else {
-    modalX = "32%";
-  }
 
   const handleDelete = () => {
     dispatch(deletePost(editPostId));
@@ -35,6 +27,8 @@ function PostEditModal({
       .querySelector(`#edit-post-icon${postId}`)
       .getBoundingClientRect();
     setmodalY(coordinates.bottom);
+    // Right-align the menu with the icon, so it stays in the post's corner
+    setmodalX(document.documentElement.clientWidth - coordinates.right);
   };
 
   return (

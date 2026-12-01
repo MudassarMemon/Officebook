@@ -26,7 +26,17 @@
 }
 
 
-@media (max-width: 1600px) {
+/* 420px keeps two friend cards across in the left column */
+@media (min-width: 1024px) and (max-width: 1600px) {
+    .profile-left-container {
+        width: 420px;
+    }
+    .profile-right-container {
+        width: calc(var(--profile-width) - 420px);
+    }
+}
+
+@media (max-width: 1023px) {
     .profile-left-container {
         display: none;
     }

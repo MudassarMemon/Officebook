@@ -214,6 +214,16 @@ form.upload-form > input#avatar {
     }
 }
 
+@media (min-width: 1024px) {
+    .profile-details-container,
+    .profile-links {
+        width: var(--profile-width);
+    }
+    .cover-photo-container > img {
+        width: max(80%, var(--profile-width));
+    }
+}
+
 @media (max-width: 960px) {
     .profile-links {
         width: 90%;
